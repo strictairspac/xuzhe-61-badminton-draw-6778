@@ -1,9 +1,9 @@
-import type { Finding, Item, Parameters, Result } from '../core/types'
+import type { Finding, Item, MatchInfo, MatchTeam, Parameters, Result } from '../core/types'
 
 type Entry = { item: Item; seed: number; ready: number }
 type Pair = [Entry | undefined, Entry | undefined]
 
-function time(offset: number) {
+export function time(offset: number) {
   const minutes = 8 * 60 + offset
   const days = Math.floor(minutes / 1440)
   const clock = [Math.floor(minutes / 60) % 24, minutes % 60].map(value => String(value).padStart(2, '0')).join(':')
@@ -71,6 +71,8 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
   const courts = Math.max(1, Math.floor(Number(parameters.courts)))
   const findings: Finding[] = []
   const marks: Result['plot']['marks'] = []
+  const matches: MatchInfo[] = []
+  const byes: MatchTeam[] = []
   let scheduled = 0
   let free = 0
   let conflicts = 0
@@ -81,6 +83,7 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
       const entry = left ?? right
       if (!entry) continue
       free++
+      byes.push({ name: entry.item.name, group: entry.item.group })
       findings.push({
         id: entry.item.id, title: entry.item.name, detail: `第 ${index + 1} 签位 · ${entry.item.group}`,
         value: '首轮轮空', tone: 'neutral',
@@ -104,6 +107,10 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
       tone: late || (internal && avoidClubs) ? 'warn' : 'good',
     })
     marks.push({ label, value: start, limit: latest, group: `${court} 号场` })
+    matches.push({
+      key: `match-${index}`, label, court, start, latest,
+      teams: [{ name: left.item.name, group: left.item.group }, { name: right.item.name, group: right.item.group }],
+    })
   }
 
   for (const seed of duplicateSeeds) findings.unshift({
@@ -124,5 +131,7 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
     ],
     findings,
     plot: { title: '首轮开场与到齐', unit: '分钟', marks, variant: 'bars' },
+    matches,
+    byes,
   }
 }

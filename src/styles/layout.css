@@ -75,3 +75,35 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
   .filters { grid-template-columns: 1fr 1fr; }
   .filters small { grid-column: 1 / -1; }
 }
+.referee-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.referee-hint { font-size: 13px; margin-bottom: 12px; }
+.referee-hint strong { margin-right: 12px; }
+.policy-row { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); margin-bottom: 14px; }
+.policy { display: grid; gap: 3px; text-align: left; padding: 9px 11px; border: 1px solid var(--line); color: var(--fg); background: var(--panel); }
+.policy[aria-pressed=true] { background: var(--panel-strong); border-color: var(--accent); }
+.policy small { font-size: 12px; }
+.referee-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.referee-table th, .referee-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.referee-table thead th { background: var(--panel-strong); }
+.referee-table th small { display: block; color: var(--warn); font-weight: 600; font-size: 11px; }
+.referee-table .teams small { display: block; color: var(--muted); margin-top: 3px; font-size: 11px; }
+.referee-table .pill { white-space: normal; text-align: left; }
+.referee-actions { display: flex; gap: 6px; }
+.referee-actions .small-button { min-height: 31px; padding-inline: 9px !important; font-size: 12px !important; }
+.tradeoffs { list-style: none; padding: 10px 12px; margin: 12px 0 0; border-left: 3px solid var(--warn); background: var(--bg); font-size: 13px; }
+.tradeoffs li { padding: 2px 0; }
+.good-text { color: var(--good); }
+.publish-row { align-items: end; margin-top: 14px; }
+.seat-field { max-width: 150px; }
+.published-hint { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.swap-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--bg); }
+.swap-row .field { max-width: 220px; }
+.superseded-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.superseded-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 11px; background: var(--bg); border: 1px solid var(--line); }
+.superseded-list strong { display: block; font-size: 13px; }
+.superseded-list small { font-size: 12px; }
+.superseded-list .small-button { min-height: 31px; padding-inline: 9px !important; font-size: 12px !important; }
+.focus-row { display: flex; align-items: end; gap: 14px; margin-bottom: 12px; }
+.focus-row .field { max-width: 330px; }
+.focus-row p { margin-bottom: 8px; font-size: 13px; }
+.focus-club { max-width: 190px; }

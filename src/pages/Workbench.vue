@@ -5,6 +5,7 @@ import { controls, scenarios } from '../domain/controls'
 import { useWorkspace, workspace } from '../store'
 import FieldInput from '../components/FieldInput.vue'
 import ResultPanel from '../components/ResultPanel.vue'
+import RefereeBoard from '../components/RefereeBoard.vue'
 import ScenarioPicker from '../components/ScenarioPicker.vue'
 import SectionHead from '../components/SectionHead.vue'
 
@@ -46,7 +47,10 @@ function submit() {
         </div>
         <p v-if="error" class="feedback" role="alert">{{ error }}</p>
       </form>
-      <ResultPanel v-if="run" :result="run.result" />
+      <div v-if="run" class="result-stack">
+        <ResultPanel :result="run.result" />
+        <RefereeBoard :run="run" />
+      </div>
       <section v-else class="panel"><h2>等待演算</h2><p>{{ meta.method }}</p></section>
     </div>
   </main>
